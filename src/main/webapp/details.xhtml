@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TaskBoard - Détail de la tâche</title>
+    <h:outputStylesheet library="css" name="style.css"/> 
+</h:head>
+<f:metadata>
+    <!-- Lit id dans l'URL puis charge les données de cette tâche -->
+    <f:viewParam name="id" value="#{detailTaskBean.id}"/>
+    <f:viewAction action="#{detailTaskBean.onload}"/>
+</f:metadata>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main class="container">
+        <!-- Affiché uniquement si aucune tâche ne correspond à l'identifiant -->
+        <h:panelGroup rendered="#{not detailTaskBean.found}">
+            <h1 class="page-title">Tâche introuvable</h1>
+            <div class="task-form">
+                <h:messages globalOnly="true" styleClass="global-error"/>
+                <div class="button-group">
+                    <h:button value="Retour au tableau" outcome="tasks" styleClass="btn btn-primary"/>
+                </div>
+            </div>
+        </h:panelGroup>
+
+        <!-- Affiche le formulaire lorsque la tâche a été trouvée -->
+        <h:panelGroup rendered="#{detailTaskBean.found}">
+            <h1 class="page-title">Tâche ##{detailTaskBean.id}</h1>
+
+            <h:form styleClass="task-form">
+                <div class="form-group">
+                    <h:outputLabel for="name" value="Nom de la tâche"/>
+                    <div class="input-row">
+                        <h:inputText id="name" value="#{detailTaskBean.name}" styleClass="form-input"/>
+                        <h:message for="name" styleClass="error-msg"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h:outputLabel for="description" value="Description"/>
+                    <div class="input-row">
+                        <h:inputTextarea id="description" value="#{detailTaskBean.description}" rows="4" styleClass="form-textarea"/>
+                        <h:message for="description" styleClass="error-msg"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h:outputLabel for="dueDate" value="Date d'échéance (jj/mm/aaaa)"/>
+                    <div class="input-row">
+                        <h:inputText id="dueDate" value="#{detailTaskBean.dueDate}" styleClass="form-input"
+                                     converterMessage="Format invalide. Utilisez jj/mm/aaaa (ex: 25/12/2026).">
+                            <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                        </h:inputText>
+                        <h:message for="dueDate" styleClass="error-msg"/>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h:outputLabel for="status" value="Statut"/>
+                    <div class="input-row">
+                        <h:selectOneMenu id="status" value="#{detailTaskBean.status}" styleClass="form-select">
+                            <f:selectItems value="#{detailTaskBean.statuses}"/>
+                        </h:selectOneMenu>
+                        <h:message for="status" styleClass="error-msg"/>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <h:commandButton value="Enregistrer" action="#{detailTaskBean.update}" styleClass="btn btn-primary"/>
+                    <h:commandButton value="Supprimer" action="#{detailTaskBean.delete}" immediate="true" styleClass="btn btn-danger"/>
+                    <h:commandButton value="Annuler" action="#{detailTaskBean.cancel}" immediate="true" styleClass="btn btn-secondary"/>
+                </div>
+            </h:form>
+        </h:panelGroup>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+</h:body>
+</html>

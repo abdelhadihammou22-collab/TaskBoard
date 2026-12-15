@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TaskBoard - Mes tâches</title>
+    <h:outputStylesheet library="css" name="style.css"/> 
+</h:head>
+<h:body>
+    <ui:include src="/WEB-INF/header.xhtml"/>
+
+    <main class="container">
+        <h1 class="page-title">Mes tâches</h1>
+
+        <div class="board">
+            <!-- Colonne TODO -->
+            <section class="column">
+                <div class="column-header">
+                    <span class="status-icon">☰</span>
+                    <span>À faire (TODO)</span>
+                </div>
+                <div class="card-list">
+                    <!-- Parcourt la liste TODO fournie par TaskListBean -->
+                    <ui:repeat var="task" value="#{taskListBean.todoTasks}">
+                        <div class="task-card #{task.overdue ? 'task-overdue' : ''}">
+                            <!-- Le lien ouvre la page détail avec l'identifiant passé en paramètre -->
+                            <h:link outcome="details" styleClass="task-title">
+                                <f:param name="id" value="#{task.id}"/>
+                                #{task.id} #{task.name}
+                            </h:link>
+                            <p class="task-desc">#{task.description}</p>
+                            <h:panelGroup rendered="#{not empty task.dueDate}">
+                                <p class="task-date">
+                                    Échéance :
+                                    <h:outputText value="#{task.dueDate}">
+                                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                                    </h:outputText>
+                                </p>
+                            </h:panelGroup>
+                        </div>
+                    </ui:repeat>
+                    <h:panelGroup rendered="#{empty taskListBean.todoTasks}">
+                        <p class="empty-col">Aucune tâche à faire</p>
+                    </h:panelGroup>
+                </div>
+            </section>
+
+            <!-- Colonne DOING -->
+            <section class="column">
+                <div class="column-header">
+                    <span class="status-icon">☷</span>
+                    <span>En cours (DOING)</span>
+                </div>
+                <div class="card-list">
+                    <!-- Parcourt les tâches en cours récupérées depuis le bean -->
+                    <ui:repeat var="task" value="#{taskListBean.doingTasks}">
+                        <div class="task-card #{task.overdue ? 'task-overdue' : ''}">
+                            <h:link outcome="details" styleClass="task-title">
+                                <f:param name="id" value="#{task.id}"/>
+                                #{task.id} #{task.name}
+                            </h:link>
+                            <p class="task-desc">#{task.description}</p>
+                            <h:panelGroup rendered="#{not empty task.dueDate}">
+                                <p class="task-date">
+                                    Échéance :
+                                    <h:outputText value="#{task.dueDate}">
+                                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                                    </h:outputText>
+                                </p>
+                            </h:panelGroup>
+                        </div>
+                    </ui:repeat>
+                    <h:panelGroup rendered="#{empty taskListBean.doingTasks}">
+                        <p class="empty-col">Aucune tâche en cours</p>
+                    </h:panelGroup>
+                </div>
+            </section>
+
+            <!-- Colonne DONE -->
+            <section class="column">
+                <div class="column-header">
+                    <span class="status-icon">✓</span>
+                    <span>Terminées (DONE)</span>
+                </div>
+                <div class="card-list">
+                    <!-- Parcourt les tâches terminées récupérées depuis le bean -->
+                    <ui:repeat var="task" value="#{taskListBean.doneTasks}">
+                        <div class="task-card">
+                            <h:link outcome="details" styleClass="task-title">
+                                <f:param name="id" value="#{task.id}"/>
+                                #{task.id} #{task.name}
+                            </h:link>
+                            <p class="task-desc">#{task.description}</p>
+                            <h:panelGroup rendered="#{not empty task.dueDate}">
+                                <p class="task-date">
+                                    Échéance :
+                                    <h:outputText value="#{task.dueDate}">
+                                        <f:convertDateTime type="localDate" pattern="dd/MM/yyyy"/>
+                                    </h:outputText>
+                                </p>
+                            </h:panelGroup>
+                        </div>
+                    </ui:repeat>
+                    <h:panelGroup rendered="#{empty taskListBean.doneTasks}">
+                        <p class="empty-col">Aucune tâche terminée</p>
+                    </h:panelGroup>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <ui:include src="/WEB-INF/footer.xhtml"/>
+</h:body>
+</html>

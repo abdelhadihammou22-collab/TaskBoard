@@ -1,0 +1,8 @@
+1,A first task,This is the description of my first task,TODO,10/10/2025
+2,A second task,This is the description of my second task,TODO,31/12/2026
+3,A third task,This is the description of my third task,TODO,15/01/2027
+4,A fourth task,This is the description of my fourth task,TODO,20/02/2027
+5,A task in progress,This task is in progress but not finished yet,DOING,01/11/2025
+6,A task already done,This task is done!,DONE,05/09/2025
+7,An optionnal task,This task is not urgent and can wait for every other tasks to be done first,TODO,10/03/2027
+8,Another task in progress,This task is not important but it would be nice if it's done soon,DOING,30/12/2026
